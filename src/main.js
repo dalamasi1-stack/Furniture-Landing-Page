@@ -11,12 +11,12 @@ document.querySelector('#app').innerHTML = `
         alt="Modern furniture and living room"
         class="absolute inset-0 h-full w-full object-cover"
       />
-      <div class="absolute inset-0 bg-black/45"></div>
+      <div class="absolute inset-0 bg-black/45" aria-hidden="true"></div>
 
       <header class="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-7">
-        <a href="#" class="text-3xl font-bold">Panto.</a>
+        <a href="#" class="text-3xl font-bold" aria-label="Panto home">Panto.</a>
 
-        <nav class="hidden items-center gap-10 text-sm md:flex">
+        <nav aria-label="Main navigation" class="hidden items-center gap-10 text-sm md:flex">
           <a href="#" class="transition hover:text-orange-400">Furniture</a>
           <a href="#products" class="transition hover:text-orange-400">Shop</a>
           <a href="#about" class="transition hover:text-orange-400">About Us</a>
@@ -24,19 +24,33 @@ document.querySelector('#app').innerHTML = `
         </nav>
 
         <div class="flex items-center gap-5">
-          <a href="#products" class="text-sm">
-            Cart <span id="cart-count">(0)</span>
+          <a href="#products" class="text-sm" aria-label="Shopping cart">
+            Cart <span id="cart-count" aria-live="polite" aria-atomic="true">(0)</span>
           </a>
-          <button id="menu-button" class="text-2xl md:hidden" aria-label="Open menu">☰</button>
+
+          <button
+            id="menu-button"
+            class="text-2xl md:hidden"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            type="button"
+          >
+            ☰
+          </button>
         </div>
       </header>
 
-      <div id="mobile-menu" class="relative z-30 hidden space-y-4 bg-black/90 p-6 md:hidden">
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile navigation"
+        class="relative z-30 hidden space-y-4 bg-black/90 p-6 md:hidden"
+      >
         <a href="#" class="block">Furniture</a>
         <a href="#products" class="block">Shop</a>
         <a href="#about" class="block">About Us</a>
         <a href="#reviews" class="block">Contact</a>
-      </div>
+      </nav>
 
       <div class="relative z-10 mx-auto max-w-5xl px-6 pt-24 text-center md:pt-28">
         <p class="mb-6 text-xs uppercase tracking-[5px] text-orange-300 md:text-sm">
@@ -52,8 +66,10 @@ document.querySelector('#app').innerHTML = `
           Find the perfect furniture for your beautiful home.
         </p>
 
-        <a href="#products"
-          class="mt-8 inline-block rounded-full bg-orange-500 px-9 py-4 text-sm font-semibold transition hover:bg-orange-600">
+        <a
+          href="#products"
+          class="mt-8 inline-block rounded-full bg-orange-500 px-9 py-4 text-sm font-semibold transition hover:bg-orange-600"
+        >
           Explore Now →
         </a>
       </div>
@@ -73,7 +89,7 @@ document.querySelector('#app').innerHTML = `
         </div>
 
         <article>
-          <div class="mb-5 text-3xl text-orange-500">✦</div>
+          <div class="mb-5 text-3xl text-orange-500" aria-hidden="true">✦</div>
           <h3 class="mb-3 text-lg font-bold">Luxury Facilities</h3>
           <p class="text-sm leading-7 text-gray-500">
             We provide elegant furniture with beautiful and modern designs.
@@ -82,7 +98,7 @@ document.querySelector('#app').innerHTML = `
         </article>
 
         <article>
-          <div class="mb-5 text-3xl text-orange-500">◇</div>
+          <div class="mb-5 text-3xl text-orange-500" aria-hidden="true">◇</div>
           <h3 class="mb-3 text-lg font-bold">Affordable Price</h3>
           <p class="text-sm leading-7 text-gray-500">
             Enjoy high quality furniture at reasonable and affordable prices.
@@ -91,7 +107,7 @@ document.querySelector('#app').innerHTML = `
         </article>
 
         <article>
-          <div class="mb-5 text-3xl text-orange-500">⌂</div>
+          <div class="mb-5 text-3xl text-orange-500" aria-hidden="true">⌂</div>
           <h3 class="mb-3 text-lg font-bold">Many Choices</h3>
           <p class="text-sm leading-7 text-gray-500">
             Discover a wide collection of furniture for every room.
@@ -112,68 +128,72 @@ document.querySelector('#app').innerHTML = `
           </p>
           <h2 class="text-3xl font-bold md:text-4xl">Best Selling Product</h2>
 
-          <div class="mt-7 inline-flex flex-wrap justify-center gap-2 rounded-full bg-white p-2 text-sm">
-            <button class="product-filter rounded-full bg-[#222] px-5 py-2 text-white" data-filter="all">All</button>
-            <button class="product-filter rounded-full px-5 py-2 text-gray-600" data-filter="chair">Chair</button>
-            <button class="product-filter rounded-full px-5 py-2 text-gray-600" data-filter="table">Table</button>
-            <button class="product-filter rounded-full px-5 py-2 text-gray-600" data-filter="sofa">Sofa</button>
+          <div
+            class="mt-7 inline-flex flex-wrap justify-center gap-2 rounded-full bg-white p-2 text-sm"
+            role="group"
+            aria-label="Filter products by category"
+          >
+            <button type="button" class="product-filter rounded-full bg-[#222] px-5 py-2 text-white" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="product-filter rounded-full px-5 py-2 text-gray-600" data-filter="chair" aria-pressed="false">Chair</button>
+            <button type="button" class="product-filter rounded-full px-5 py-2 text-gray-600" data-filter="table" aria-pressed="false">Table</button>
+            <button type="button" class="product-filter rounded-full px-5 py-2 text-gray-600" data-filter="sofa" aria-pressed="false">Sofa</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-7">
+        <div id="product-list" class="grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-7" aria-live="polite">
 
           <article class="product-card overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" data-category="chair">
             <div class="h-48 bg-[#eeeeee] md:h-64">
-              <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=85" alt="Modern chair" class="h-full w-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=85" alt="Modern chair" class="h-full w-full object-cover" loading="lazy" />
             </div>
             <div class="p-4 md:p-5">
               <p class="text-xs text-gray-400">Chair</p>
               <h3 class="mt-2 font-semibold">Modern Chair</h3>
               <div class="mt-4 flex items-center justify-between">
                 <span class="font-bold text-orange-600">$120</span>
-                <button class="add-cart h-9 w-9 rounded-full bg-[#222] text-xl text-white transition hover:bg-orange-500" aria-label="Add Modern Chair to cart">+</button>
+                <button type="button" class="add-cart h-9 w-9 rounded-full bg-[#222] text-xl text-white transition hover:bg-orange-500" aria-label="Add Modern Chair to cart">+</button>
               </div>
             </div>
           </article>
 
           <article class="product-card overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" data-category="chair">
             <div class="h-48 bg-[#eeeeee] md:h-64">
-              <img src="https://images.unsplash.com/photo-1598300056393-4aac492f4344?auto=format&fit=crop&w=700&q=85" alt="Luxury chair" class="h-full w-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1598300056393-4aac492f4344?auto=format&fit=crop&w=700&q=85" alt="Luxury chair" class="h-full w-full object-cover" loading="lazy" />
             </div>
             <div class="p-4 md:p-5">
               <p class="text-xs text-gray-400">Chair</p>
               <h3 class="mt-2 font-semibold">Luxury Chair</h3>
               <div class="mt-4 flex items-center justify-between">
                 <span class="font-bold text-orange-600">$150</span>
-                <button class="add-cart h-9 w-9 rounded-full bg-[#222] text-xl text-white transition hover:bg-orange-500" aria-label="Add Luxury Chair to cart">+</button>
+                <button type="button" class="add-cart h-9 w-9 rounded-full bg-[#222] text-xl text-white transition hover:bg-orange-500" aria-label="Add Luxury Chair to cart">+</button>
               </div>
             </div>
           </article>
 
           <article class="product-card overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" data-category="chair">
             <div class="h-48 bg-[#eeeeee] md:h-64">
-              <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=700&q=85" alt="Designer chair" class="h-full w-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=700&q=85" alt="Designer chair" class="h-full w-full object-cover" loading="lazy" />
             </div>
             <div class="p-4 md:p-5">
               <p class="text-xs text-gray-400">Chair</p>
               <h3 class="mt-2 font-semibold">Designer Seat</h3>
               <div class="mt-4 flex items-center justify-between">
                 <span class="font-bold text-orange-600">$180</span>
-                <button class="add-cart h-9 w-9 rounded-full bg-[#222] text-xl text-white transition hover:bg-orange-500" aria-label="Add Designer Seat to cart">+</button>
+                <button type="button" class="add-cart h-9 w-9 rounded-full bg-[#222] text-xl text-white transition hover:bg-orange-500" aria-label="Add Designer Seat to cart">+</button>
               </div>
             </div>
           </article>
 
           <article class="product-card overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg" data-category="chair">
             <div class="h-48 bg-[#eeeeee] md:h-64">
-              <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=700&q=85" alt="Classic chair" class="h-full w-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=700&q=85" alt="Classic chair" class="h-full w-full object-cover" loading="lazy" />
             </div>
             <div class="p-4 md:p-5">
               <p class="text-xs text-gray-400">Chair</p>
               <h3 class="mt-2 font-semibold">Classic Chair</h3>
               <div class="mt-4 flex items-center justify-between">
                 <span class="font-bold text-orange-600">$135</span>
-                <button class="add-cart h-9 w-9 rounded-full bg-[#222] text-xl text-white transition hover:bg-orange-500" aria-label="Add Classic Chair to cart">+</button>
+                <button type="button" class="add-cart h-9 w-9 rounded-full bg-[#222] text-xl text-white transition hover:bg-orange-500" aria-label="Add Classic Chair to cart">+</button>
               </div>
             </div>
           </article>
@@ -195,6 +215,7 @@ document.querySelector('#app').innerHTML = `
           src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85"
           alt="Beautiful modern living room"
           class="h-[320px] w-full object-cover md:h-[450px]"
+          loading="lazy"
         />
       </div>
 
@@ -231,12 +252,12 @@ document.querySelector('#app').innerHTML = `
 
         <div class="grid grid-cols-2 items-center gap-4">
           <div class="space-y-4">
-            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=85" alt="Elegant interior design" class="h-40 w-full rounded-lg object-cover md:h-56" />
-            <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=700&q=85" alt="Modern furniture interior" class="h-40 w-full rounded-lg object-cover md:h-56" />
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=85" alt="Elegant interior design" class="h-40 w-full rounded-lg object-cover md:h-56" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=700&q=85" alt="Modern furniture interior" class="h-40 w-full rounded-lg object-cover md:h-56" loading="lazy" />
           </div>
           <div class="space-y-4 pt-8">
-            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=85" alt="Beautiful living room" class="h-40 w-full rounded-lg object-cover md:h-56" />
-            <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=700&q=85" alt="Warm modern interior" class="h-40 w-full rounded-lg object-cover md:h-56" />
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=85" alt="Beautiful living room" class="h-40 w-full rounded-lg object-cover md:h-56" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=700&q=85" alt="Warm modern interior" class="h-40 w-full rounded-lg object-cover md:h-56" loading="lazy" />
           </div>
         </div>
 
@@ -253,9 +274,9 @@ document.querySelector('#app').innerHTML = `
 
       <div class="grid gap-7 md:grid-cols-3">
         <article class="overflow-hidden rounded-xl bg-white shadow-lg">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85" alt="Modern living room" class="h-52 w-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85" alt="Modern living room" class="h-52 w-full object-cover" loading="lazy" />
           <div class="p-7 text-center">
-            <p class="mb-3 text-orange-400">★★★★★</p>
+            <p class="mb-3 text-orange-400" aria-label="5 out of 5 stars">★★★★★</p>
             <h3 class="font-bold">Amazing Quality</h3>
             <p class="mt-3 text-sm leading-7 text-gray-500">Beautiful furniture and excellent quality. I love the modern design.</p>
             <p class="mt-5 text-sm font-bold">Sarah Johnson</p>
@@ -263,9 +284,9 @@ document.querySelector('#app').innerHTML = `
         </article>
 
         <article class="overflow-hidden rounded-xl bg-white shadow-lg">
-          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=85" alt="Elegant contemporary interior" class="h-52 w-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=85" alt="Elegant contemporary interior" class="h-52 w-full object-cover" loading="lazy" />
           <div class="p-7 text-center">
-            <p class="mb-3 text-orange-400">★★★★★</p>
+            <p class="mb-3 text-orange-400" aria-label="5 out of 5 stars">★★★★★</p>
             <h3 class="font-bold">Great Experience</h3>
             <p class="mt-3 text-sm leading-7 text-gray-500">The furniture is comfortable, elegant and exactly what I wanted.</p>
             <p class="mt-5 text-sm font-bold">Michael Smith</p>
@@ -273,9 +294,9 @@ document.querySelector('#app').innerHTML = `
         </article>
 
         <article class="overflow-hidden rounded-xl bg-white shadow-lg">
-          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=85" alt="Minimalist luxury home" class="h-52 w-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=85" alt="Minimalist luxury home" class="h-52 w-full object-cover" loading="lazy" />
           <div class="p-7 text-center">
-            <p class="mb-3 text-orange-400">★★★★★</p>
+            <p class="mb-3 text-orange-400" aria-label="5 out of 5 stars">★★★★★</p>
             <h3 class="font-bold">Highly Recommended</h3>
             <p class="mt-3 text-sm leading-7 text-gray-500">Excellent service and lovely designs. Definitely recommended.</p>
             <p class="mt-5 text-sm font-bold">Emily Brown</p>
@@ -337,12 +358,20 @@ const menuButton = document.querySelector('#menu-button')
 const mobileMenu = document.querySelector('#mobile-menu')
 
 menuButton?.addEventListener('click', () => {
-  mobileMenu?.classList.toggle('hidden')
+  const isHidden = mobileMenu?.classList.toggle('hidden')
+
+  menuButton.setAttribute('aria-expanded', String(!isHidden))
+  menuButton.setAttribute(
+    'aria-label',
+    isHidden ? 'Open menu' : 'Close menu'
+  )
 })
 
 mobileMenu?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     mobileMenu.classList.add('hidden')
+    menuButton?.setAttribute('aria-expanded', 'false')
+    menuButton?.setAttribute('aria-label', 'Open menu')
   })
 })
 
@@ -360,11 +389,18 @@ document.querySelectorAll('.add-cart').forEach((button) => {
 
     const oldText = button.textContent
     button.textContent = '✓'
+    button.setAttribute('aria-label', 'Added to cart')
 
     setTimeout(() => {
       button.textContent = oldText
+      button.setAttribute(
+        'aria-label',
+        button.getAttribute('data-original-label') || 'Add product to cart'
+      )
     }, 700)
   })
+
+  button.dataset.originalLabel = button.getAttribute('aria-label') || 'Add product to cart'
 })
 
 // PRODUCT FILTER
@@ -378,10 +414,12 @@ filterButtons.forEach((button) => {
     filterButtons.forEach((item) => {
       item.classList.remove('bg-[#222]', 'text-white')
       item.classList.add('text-gray-600')
+      item.setAttribute('aria-pressed', 'false')
     })
 
     button.classList.add('bg-[#222]', 'text-white')
     button.classList.remove('text-gray-600')
+    button.setAttribute('aria-pressed', 'true')
 
     productCards.forEach((card) => {
       const showCard =
